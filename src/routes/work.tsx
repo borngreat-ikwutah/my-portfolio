@@ -1,14 +1,22 @@
-import type { Metadata } from 'next'
+import { createFileRoute } from '@tanstack/react-router'
 import SelectedWork from '@/components/sections/selected-work'
 import SiteFooter from '@/components/site-footer'
 
-export const metadata: Metadata = {
-  title: 'Work',
-  description:
-    'Projects by Borngreat Ikwutah: healthcare platforms, web3 hubs, and fintech interfaces, designed and shipped end to end.',
-}
+export const Route = createFileRoute('/work')({
+  head: () => ({
+    meta: [
+      { title: 'Work' },
+      {
+        name: 'description',
+        content:
+          'Projects by Borngreat Ikwutah: healthcare platforms, web3 hubs, and fintech interfaces, designed and shipped end to end.',
+      },
+    ],
+  }),
+  component: Work,
+})
 
-export default function Work() {
+function Work() {
   return (
     <main id="top" className="bg-paper text-ink">
       <SelectedWork

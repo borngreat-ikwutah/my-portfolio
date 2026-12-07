@@ -1,5 +1,3 @@
-'use client'
-
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
@@ -83,10 +81,10 @@ export default function Contact() {
 
             <div className="contact-fade md:pb-4">
               <a
-                href="mailto:iagocech2056@gmail.com"
+                href="mailto:borngreat-ikwutah@outlook.com"
                 className="group border-ink/30 hover:border-ink inline-flex items-end gap-3 border-b pb-2 text-base font-medium transition-colors duration-300 sm:text-xl"
               >
-                iagocech2056@gmail.com
+                borngreat-ikwutah@outlook.com
                 <span
                   className="group-hover:text-accent mb-0.5 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                   aria-hidden

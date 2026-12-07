@@ -2,7 +2,7 @@ export const LINKS = [
   { label: 'GitHub', href: 'https://github.com/borngreat-ikwutah' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/borngreat-ikwutah/' },
   { label: 'X', href: 'https://x.com/borngreatik23' },
-  { label: 'Email', href: 'mailto:iagocech2056@gmail.com' },
+  { label: 'Email', href: 'mailto:borngreat-ikwutah@outlook.com' },
 ]
 
 export default function Links() {

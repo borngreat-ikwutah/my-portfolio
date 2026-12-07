@@ -1,5 +1,3 @@
-'use client'
-
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
@@ -95,12 +93,18 @@ export default function Hero({ portraitSrc }: { portraitSrc: string }) {
           platform mobile products.
         </p>
 
-        <img
-          src={portraitSrc}
-          alt=""
-          aria-hidden
-          className="hero-portrait pointer-events-none absolute bottom-0 left-1/2 block h-[88svh] w-auto max-w-none -translate-x-1/2 object-contain object-bottom md:h-[86svh]"
-        />
+        <div className="hero-portrait pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
+          <img
+            src={portraitSrc}
+            onError={(event) => {
+              event.currentTarget.onerror = null
+              event.currentTarget.src = '/portrait-placeholder.png'
+            }}
+            alt=""
+            aria-hidden
+            className="block h-auto w-[min(100%,420px)] object-contain object-bottom md:h-[86svh] md:w-auto md:max-w-none"
+          />
+        </div>
 
         <div className="relative z-20 mt-auto flex items-end justify-between gap-6">
           <h1

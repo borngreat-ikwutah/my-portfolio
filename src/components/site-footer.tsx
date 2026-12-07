@@ -1,11 +1,6 @@
-'use client'
-
-import { Link } from 'next-view-transitions'
-import { usePathname } from 'next/navigation'
 import { LINKS } from '@/components/links'
 
 export default function SiteFooter() {
-  const path = usePathname()
   const year = new Date().getFullYear()
 
   return (
@@ -51,15 +46,15 @@ export default function SiteFooter() {
         <div className="text-bone/45 flex flex-col gap-3 pt-6 font-mono text-[10px] tracking-[0.2em] uppercase sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {year} Borngreat Ikwutah</p>
 
-          <Link
-            href={`${path}#top`}
+          <a
+            href="#top"
             className="hover:text-accent w-fit transition-colors duration-300"
           >
             Back to top
             <span className="ml-1" aria-hidden>
               &#8593;
             </span>
-          </Link>
+          </a>
         </div>
       </div>
     </footer>
