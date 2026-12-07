@@ -48,7 +48,7 @@ Two families, used with firm separation.
 
 - **Voice serif** — `Instrument Serif`, italic only for the wordmark, greetings, and
   pull quotes. Large sizes, weight 400, tracking `-0.02em`, leading `0.9`. Never used
-  for body copy, labels, or UI. Loaded through `next/font` as `--font-instrument-serif`.
+  for body copy, labels, or UI. Loaded through Fontsource as `--font-instrument-serif`.
 - **Loud grotesque** — `Geist` at 800 for statements and 500 for UI. Section titles and
   the hero name are ALL CAPS, tracking `-0.045em`, leading `0.82`. This is the identity
   font. Never pair it with a third family.
@@ -182,8 +182,8 @@ radial bloom rises from the bottom edge into the copy.
 The home page and the work page are built in this language. `hero.tsx`,
 `selected-work.tsx`, `contact.tsx`, `project-card.tsx`, and `site-footer.tsx` implement
 sections 1 to 4 with `Instrument Serif`, `Geist`, `Geist Mono`, and GSAP reveals; tokens
-live in `src/app/globals.css`. The portrait is `public/portrait.png`; when that file is
-absent a blurred silhouette placeholder renders so the composition still reads.
+live in `src/styles/globals.css`. The portrait is `public/portrait.png`; when that file is
+absent the image falls back to a blurred silhouette so the composition still reads.
 
 About still ships the old neobrutalist theme with hard offset shadows inside a narrow
 column. Rebuilding it means swapping the oklch palette for the table in section 2,

@@ -4,6 +4,9 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --font-geist: 'Geist Variable';
+  --font-geist-mono: 'Geist Mono Variable';
+  --font-instrument-serif: 'Instrument Serif';
   --background: oklch(95.38% 0.0357 72.89);
   --secondary-background: oklch(100% 0 0);
   --foreground: oklch(0% 0 0);

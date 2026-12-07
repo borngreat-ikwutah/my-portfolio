@@ -5,9 +5,9 @@ Static content, no backend, database, auth, or API routes.
 
 ## Stack
 
-- **Language / Runtime**: TypeScript (strict), Node 20+, React 19.1
-- **Framework**: Next.js 15.2 App Router (`src/app`), server components by default
-- **Key dependencies**: Tailwind CSS v4, next-themes, next-view-transitions, Radix UI,
+- **Language / Runtime**: TypeScript (strict), Node 24+, React 19.1
+- **Framework**: TanStack Start with file routes in `src/routes`, Vite 8, Nitro 3
+- **Key dependencies**: TanStack Router, Tailwind CSS v4, next-themes, GSAP, Radix UI,
   `@icons-pack/react-simple-icons`, lucide-react
 - **Package manager**: pnpm 9.15 (locked; do not switch to npm or yarn)
 
@@ -27,9 +27,9 @@ pnpm dev
 # Build
 pnpm build
 
-# Lint and typecheck (the build ignores both, so run these yourself)
+# Lint and typecheck
 pnpm lint
-pnpm exec tsc --noEmit
+pnpm typecheck
 ```
 
 There is no test runner configured yet.
@@ -40,12 +40,14 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`.
 
 ## Rules
 
-- `next.config.mjs` sets `ignoreBuildErrors` and `ignoreDuringBuilds`, so `pnpm build`
-  never fails on type or lint errors. Verify with `pnpm exec tsc --noEmit` and `pnpm lint`.
+- `pnpm build` runs the Vite production build and TypeScript check. Run `pnpm lint`
+  separately. Nitro writes the deployable server to `.output/`.
+- `vite.config.ts` explicitly prerenders `/`, `/about`, and `/work`. TanStack Start
+  generates `src/routeTree.gen.ts`; do not edit that file by hand.
 - Content is data driven. Edit `src/data/projects.ts`, `skills.ts`, and `experience.ts`;
   pages and sections only render those arrays. Add fields to the type alongside the data.
 - Tailwind v4 is CSS first: there is no `tailwind.config.ts`. Theme tokens live in
-  `src/app/globals.css` under `:root`, `.dark`, and `@theme inline`.
+  `src/styles/globals.css` under `:root`, `.dark`, and `@theme inline`.
 - Two visual languages coexist. The home page (`hero`, `selected-work`, `contact`) and
   `/work` use the editorial tokens: `bg-paper`, `text-ink`, `bg-ink`, `text-bone`,
   `text-accent`, `font-display`, `font-serif`, `font-mono`. `/about` still uses the old
@@ -56,17 +58,20 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`.
   links shift their arrow (`group-hover:translate-x-1 group-hover:-translate-y-1`) while
   the arrow turns `text-accent`. The neobrutalist press (`hover:translate-x-boxShadowX`
   plus `hover:shadow-none`) belongs to `/about` only.
-- Server components by default. Add `'use client'` only for hooks or Radix primitives
-  (see `nav.tsx`, `theme-switcher.tsx`, `ui/tooltip.tsx`).
+- Route and component modules render through TanStack Start SSR and hydrate in the
+  browser. Keep browser globals inside effects or event handlers.
 - Images live in `public/` and are referenced with a leading slash (`/zentry.png`).
-  The hero portrait is `public/portrait.png` (transparent PNG, figure cut at the chest);
-  `src/app/page.tsx` swaps in `public/portrait-placeholder.png` when it is missing.
+  The hero portrait is `public/portrait.png`, a transparent cut-out of the figure made from
+  `public/borngreat-ikwutah.jpeg` (background removed, no frame), bottom anchored and height
+  driven at `86svh` on desktop so the head lands between the greeting words;
+  `src/components/sections/hero.tsx` swaps in `public/portrait-placeholder.png` when it is
+  missing.
 - Format with Prettier: no semicolons, single quotes, trailing commas, 2 space indent,
   Tailwind class sorting. Run `pnpm exec prettier --write <file>` after edits.
 - Animation uses GSAP through `useGSAP` inside a `'use client'` component, with a
   `gsap.matchMedia` branch that respects `prefers-reduced-motion`. Register plugins once
   at module scope. Animate only `transform` and `opacity`.
-- Page composition: `src/app/page.tsx` renders `Hero` then `SelectedWork` then
+- Page composition: `src/routes/index.tsx` renders `Hero` then `SelectedWork` then
   `Contact` (which owns the footer via `src/components/site-footer.tsx`). `/work`
   reuses `SelectedWork` with different heading props and ends in `SiteFooter`. Shared
   project cards live in `src/components/project-card.tsx`.
