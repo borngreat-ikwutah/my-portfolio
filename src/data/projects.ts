@@ -1,10 +1,13 @@
-const PROJECTS: {
+export type Project = {
   name: string
   description: string
   previewImage: string
   repoUrl?: string
   liveLink: string
-}[] = [
+  caseStudyUrl?: string
+}
+
+const PROJECTS: Project[] = [
   {
     name: 'Chainspace HQ',
     description:
@@ -31,6 +34,7 @@ const PROJECTS: {
     description:
       'A modern banking app that allows users to manage their finances, make transactions, and track spending.',
     liveLink: 'https://hoobank-cli.vercel.app/',
+    repoUrl: 'https://github.com/borngreat-ikwutah/Hoobank-Cli',
     previewImage: '/hoobank-cli.png',
   },
   {
@@ -38,6 +42,7 @@ const PROJECTS: {
     description:
       'A modern day clone of Zentry, a Web3 platform that connects users to the metaverse',
     liveLink: 'https://zentry-clone-ten-tau.vercel.app/',
+    repoUrl: 'https://github.com/borngreat-ikwutah/zentry-clone',
     previewImage: '/zentry.png',
   },
 ]

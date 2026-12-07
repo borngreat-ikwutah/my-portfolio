@@ -5,11 +5,12 @@ import { ThemeSwitcher } from './theme-switcher'
 
 const LINKS = [
   { to: '/', text: 'Home' },
-  { to: '/about', text: 'About' },
   { to: '/work', text: 'Work' },
+  { to: '/research', text: 'Research' },
+  { to: '/about', text: 'About' },
 ] as const
 
-const WARM_ROUTES = new Set(['/', '/work'])
+const WARM_ROUTES = new Set(['/', '/work', '/research'])
 
 export default function Nav() {
   const path = useLocation({ select: (location) => location.pathname })
@@ -43,12 +44,15 @@ export default function Nav() {
         </Link>
 
         <div className="flex items-center gap-4 sm:gap-7">
-          <ul className="flex items-center gap-4 font-mono text-[10px] tracking-[0.2em] uppercase sm:gap-7 sm:text-[11px]">
+          <ul className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] uppercase sm:gap-7 sm:text-[11px]">
             {LINKS.map((link) => {
               const active = path === link.to
 
               return (
-                <li key={link.to}>
+                <li
+                  key={link.to}
+                  className={clsx(link.to === '/' && 'hidden sm:block')}
+                >
                   <Link
                     to={link.to}
                     aria-current={active ? 'page' : undefined}

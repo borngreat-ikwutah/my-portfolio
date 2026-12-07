@@ -71,39 +71,50 @@ export default function Hero({ portraitSrc }: { portraitSrc: string }) {
         <div className="from-paper/0 to-paper absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-b" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col px-5 pt-24 pb-5 sm:px-8 md:pt-[19vh]">
-        <div className="flex items-center justify-center gap-[clamp(0.75rem,5vw,5rem)]">
-          <span className="hero-word inline-block font-serif text-[clamp(3.6rem,9.4vw,8.4rem)] leading-[0.9] tracking-[-0.02em] italic">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-1 flex-col px-5 pt-24 pb-5 sm:px-8 md:pt-[16vh]">
+        <div className="flex items-center justify-center gap-[clamp(0.5rem,3vw,3.5rem)]">
+          <span className="hero-word inline-block font-serif text-[clamp(2.6rem,9.4vw,8.4rem)] leading-[0.9] tracking-[-0.02em] italic">
             Hey,
           </span>
-          <span className="hero-word inline-block font-serif text-[clamp(3.6rem,9.4vw,8.4rem)] leading-[0.9] tracking-[-0.02em] italic">
+
+          <div className="hero-portrait relative shrink-0">
+            <div className="border-ink/10 relative size-[clamp(6rem,21vw,16rem)] overflow-hidden rounded-full border shadow-[0_24px_60px_-28px_rgba(20,18,15,0.5)]">
+              <img
+                src={portraitSrc}
+                onError={(event) => {
+                  event.currentTarget.onerror = null
+                  event.currentTarget.src = '/portrait-placeholder.png'
+                }}
+                alt="Borngreat Ikwutah"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+            <span
+              aria-hidden
+              className="border-ink/15 pointer-events-none absolute -inset-1.5 rounded-full border"
+            />
+          </div>
+
+          <span className="hero-word inline-block font-serif text-[clamp(2.6rem,9.4vw,8.4rem)] leading-[0.9] tracking-[-0.02em] italic">
             there
           </span>
         </div>
 
-        <div className="hero-fade absolute top-[42%] left-0 z-20 flex rounded-full bg-white px-4 py-2 shadow-[0_2px_12px_rgba(20,18,15,0.1)] md:top-[50%]">
-          <span className="flex items-center gap-2 text-[11px] leading-none font-medium whitespace-nowrap sm:text-[12px]">
-            <Sun className="text-accent size-3.5 shrink-0" strokeWidth={2.5} />
-            Available for new opportunities
-          </span>
-        </div>
+        <div className="hero-fade mt-10 flex flex-col gap-6 sm:mt-12 sm:flex-row sm:items-start sm:justify-between md:mt-14">
+          <div className="flex w-fit rounded-full bg-white px-4 py-2 shadow-[0_2px_12px_rgba(20,18,15,0.1)]">
+            <span className="flex items-center gap-2 text-[11px] leading-none font-medium whitespace-nowrap sm:text-[12px]">
+              <Sun
+                className="text-accent size-3.5 shrink-0"
+                strokeWidth={2.5}
+              />
+              Available for new opportunities
+            </span>
+          </div>
 
-        <p className="hero-fade absolute top-[50%] right-0 hidden w-[210px] text-[12px] leading-[1.5] md:block">
-          Specialized in frontend engineering, design systems, and cross
-          platform mobile products.
-        </p>
-
-        <div className="hero-portrait pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
-          <img
-            src={portraitSrc}
-            onError={(event) => {
-              event.currentTarget.onerror = null
-              event.currentTarget.src = '/portrait-placeholder.png'
-            }}
-            alt=""
-            aria-hidden
-            className="block h-auto w-[min(100%,420px)] object-contain object-bottom md:h-[86svh] md:w-auto md:max-w-none"
-          />
+          <p className="text-ink/70 max-w-[240px] text-[12px] leading-[1.6] sm:text-right">
+            Specialized in frontend engineering, design systems, research
+            tooling, and cross platform products.
+          </p>
         </div>
 
         <div className="relative z-20 mt-auto flex items-end justify-between gap-6">

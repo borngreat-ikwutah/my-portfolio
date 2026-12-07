@@ -20,6 +20,7 @@ export default defineConfig({
       pages: [
         { path: '/', prerender: { enabled: true } },
         { path: '/about', prerender: { enabled: true } },
+        { path: '/research', prerender: { enabled: true } },
         { path: '/work', prerender: { enabled: true } },
       ],
     }),

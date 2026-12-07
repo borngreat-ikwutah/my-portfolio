@@ -76,17 +76,14 @@ width on hover. Right: a single solid Ink pill, Porcelain text, radius 999px,
 999px, `8px 16px`, 11 to 12px medium text with a 14px amber sun icon. Sentence case.
 Anchored at 50 percent height on the left edge. Used once, in the hero only.
 
-**Hero.** One full height composition, anchored to the bottom edge. Layers, back to
-front: the warm radial wash, the serif greeting, the cut out portrait, the availability
-pill and side note, then the name, role stack, and meta row. The greeting reads
-"Hey, there" with the portrait's head rising between the two words, so the head covers
-the inner edges of both. The name block is "I am" over "Borngreat" in all caps, pinned
-bottom left at 82 percent leading, deliberately overlapping the portrait's torso. The
-role stack (Frontend / Mobile / Engineer) is right aligned on the same baseline. The
-portrait is a transparent PNG filling 86 percent of the viewport height on desktop and
-88 percent on mobile, so the figure is cropped by the frame like a magazine cover. On
-mobile the same stack holds: greeting, pill at 42 percent, portrait, then the name over
-the torso. No scroll cue, no bouncing arrow, no "scroll to explore".
+**Hero.** One full height composition anchored to the bottom edge. Layers, back to front:
+the warm radial wash, the serif greeting, the circular portrait, the availability pill and
+side note, then the name, role stack, and meta row. The greeting reads "Hey, there" with
+the circular portrait of the real photograph set between the two words at 21vw, its face
+centred in the crop. The name block is "I am" over "Borngreat" in all caps, pinned bottom
+left at 82 percent leading. The role stack (Software / Engineer) is right aligned on the
+same baseline. Below the greeting sit the availability pill and a short mono side note, one
+left, one right. No scroll cue, no bouncing arrow, no "scroll to explore".
 
 **Section header.** Uppercase grotesque title, optionally preceded by a ghosted number
 (`01`, `02`) at 15 percent Ink opacity. A single Hairline rule spans the section, offset
@@ -108,10 +105,20 @@ rules, no card, no shadow, generous 28px vertical padding.
 **Project card.** Media first. Image in a 20 to 26px radius panel, `aspect-ratio: 16/10`
 (`16/9` when featured), `object-fit: cover`, sitting on a `#F1E3CA` wash. The first card
 is featured and spans both grid columns; the rest sit in a 2x2 grid. Title in 20 to 30px
-grotesque below the image, one line of Taupe copy, and a small arrow pinned right that
-turns Amber on hover. The whole card is the link. Hover: image scales to 1.04 over 900ms
-inside a clipped container, a solid Ink "Visit" pill fades in top right. No lift, no
-shadow, no border.
+grotesque below the image, one line of Taupe copy, then a mono link row (Live site, Code,
+Case study — only the ones that exist), and a small arrow pinned right that turns Amber on
+hover. Hover: image scales to 1.04 over 900ms inside a clipped container, a solid Ink
+"Visit" pill fades in top right. No lift, no shadow, no border.
+
+**Research row.** A numbered list, not cards. Three columns on desktop: a ghosted index at
+10 percent, then the title and summary, then a right aligned status and repo links. Tags
+sit in hairline pills under the summary. Rows divided by Hairline rules, 40px vertical
+padding. Titles are grotesque at 18 to 24px, never all caps.
+
+**Open source grid.** Two columns of hairline divided rows. Repo name in mono with a
+leading slash, one line of Taupe copy, then language and a star count where it is non
+zero. A single arrow per row turns Amber and shifts up right on hover. Ends with one
+underlined "All repositories" link.
 
 **Workstation strip.** Five equal media tiles in a horizontal row, 12px gap, 16px radius,
 `aspect-ratio: 4/5`, scroll snapping on mobile. No captions, no labels, no overlay text.
@@ -125,8 +132,9 @@ page.
 **Contact.** The last section before the footer. A serif italic question ("Have a project
 in mind?") stacked over a giant all caps answer ("Let's talk."), with the email address
 right aligned on the same baseline as the answer, underlined, plus one mono line inviting
-the message. Below, three mono labelled columns: Elsewhere, Based in, Currently. A warm
-radial bloom rises from the bottom edge into the copy.
+the message. Below, four mono labelled columns: Elsewhere, Based in, Documents (the one
+page CV as a `download` link), Currently. A warm radial bloom rises from the bottom edge
+into the copy.
 
 ## 5. Layout Principles
 
@@ -145,7 +153,7 @@ radial bloom rises from the bottom edge into the copy.
 - Below 768px everything collapses to one column, the name block drops below the
   portrait, and section padding halves. No horizontal scroll, ever.
 - Use CSS Grid for layout. No percentage `calc()` hacks, no absolute positioned stacks
-  beyond the hero portrait, no `h-screen` (use `min-h-[100dvh]`).
+  beyond the hero composition, no `h-screen` (use `min-h-[100dvh]`).
 
 ## 6. Motion & Interaction
 
@@ -179,11 +187,17 @@ radial bloom rises from the bottom edge into the copy.
 
 ## 8. Adoption Notes For This Repo
 
-The home page and the work page are built in this language. `hero.tsx`,
-`selected-work.tsx`, `contact.tsx`, `project-card.tsx`, and `site-footer.tsx` implement
-sections 1 to 4 with `Instrument Serif`, `Geist`, `Geist Mono`, and GSAP reveals; tokens
-live in `src/styles/globals.css`. The portrait is `public/portrait.png`; when that file is
-absent the image falls back to a blurred silhouette so the composition still reads.
+The home page, the work page, and the research page are built in this language.
+`hero.tsx`, `selected-work.tsx`, `research.tsx`, `open-source.tsx`, `contact.tsx`,
+`project-card.tsx`, and `site-footer.tsx` implement sections 1 to 4 with `Instrument
+Serif`, `Geist`, `Geist Mono`, and GSAP reveals; tokens live in `src/styles/globals.css`.
+The portrait is `public/portrait-circle.jpg`, a square crop of the real photograph masked
+into a circle; when that file is absent the image falls back to a placeholder.
+
+Content stays data driven: `src/data/projects.ts`, `src/data/research.ts`,
+`src/data/open-source.ts`, `src/data/skills.ts`, and `src/data/experience.ts` feed the
+work, research, open source, and about sections, so a redesign should keep those shapes
+intact. Documents such as the CV are served from `public/`.
 
 About still ships the old neobrutalist theme with hard offset shadows inside a narrow
 column. Rebuilding it means swapping the oklch palette for the table in section 2,

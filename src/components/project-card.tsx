@@ -1,12 +1,5 @@
+import type { Project } from '@/data/projects'
 import { cn } from '@/lib/utils'
-
-type Project = {
-  name: string
-  description: string
-  previewImage: string
-  repoUrl?: string
-  liveLink: string
-}
 
 export default function ProjectCard({
   project,
@@ -15,33 +8,43 @@ export default function ProjectCard({
   project: Project
   featured?: boolean
 }) {
+  const links = [
+    { label: 'Live site', href: project.liveLink },
+    { label: 'Code', href: project.repoUrl },
+    { label: 'Case study', href: project.caseStudyUrl },
+  ].filter((link): link is { label: string; href: string } =>
+    Boolean(link.href),
+  )
+
   return (
-    <a
-      href={project.liveLink}
-      target="_blank"
-      rel="noreferrer"
-      className="group block"
-    >
-      <div
-        className={cn(
-          'relative overflow-hidden rounded-[20px] bg-[#f1e3ca] md:rounded-[26px]',
-          featured ? 'aspect-[16/9]' : 'aspect-[16/10]',
-        )}
+    <article className="group">
+      <a
+        href={project.liveLink}
+        target="_blank"
+        rel="noreferrer"
+        className="group/card block"
       >
-        <img
-          src={project.previewImage}
-          alt={`${project.name} interface preview`}
-          loading={featured ? 'eager' : 'lazy'}
-          className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
-        />
-        <span className="bg-ink/0 group-hover:bg-ink/10 absolute inset-0 transition-colors duration-500" />
-        <span className="bg-ink text-bone pointer-events-none absolute top-4 right-4 translate-y-1 rounded-full px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] uppercase opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          Visit
-          <span className="ml-1" aria-hidden>
-            &#8599;
+        <div
+          className={cn(
+            'relative overflow-hidden rounded-[20px] bg-[#f1e3ca] md:rounded-[26px]',
+            featured ? 'aspect-[16/9]' : 'aspect-[16/10]',
+          )}
+        >
+          <img
+            src={project.previewImage}
+            alt={`${project.name} interface preview`}
+            loading={featured ? 'eager' : 'lazy'}
+            className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover/card:scale-[1.04]"
+          />
+          <span className="bg-ink/0 group-hover/card:bg-ink/10 absolute inset-0 transition-colors duration-500" />
+          <span className="bg-ink text-bone pointer-events-none absolute top-4 right-4 translate-y-1 rounded-full px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] uppercase opacity-0 transition-all duration-300 group-hover/card:translate-y-0 group-hover/card:opacity-100">
+            Visit
+            <span className="ml-1" aria-hidden>
+              &#8599;
+            </span>
           </span>
-        </span>
-      </div>
+        </div>
+      </a>
 
       <div
         className={cn(
@@ -56,7 +59,14 @@ export default function ProjectCard({
               featured ? 'text-xl sm:text-3xl' : 'text-lg sm:text-xl',
             )}
           >
-            {project.name}
+            <a
+              href={project.liveLink}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-accent transition-colors duration-300"
+            >
+              {project.name}
+            </a>
           </h3>
           <p
             className={cn(
@@ -66,6 +76,32 @@ export default function ProjectCard({
           >
             {project.description}
           </p>
+
+          <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {links.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target={link.href.startsWith('http') ? '_blank' : undefined}
+                  rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+                  className="text-ink/55 hover:text-ink group/link inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] uppercase transition-colors duration-300"
+                >
+                  {link.label}
+                  <span
+                    className={cn(
+                      'group-hover/link:text-accent transition-all duration-300',
+                      link.label === 'Case study'
+                        ? 'inline-block'
+                        : 'group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5',
+                    )}
+                    aria-hidden
+                  >
+                    {link.label === 'Case study' ? '↓' : '↗'}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <span
@@ -75,6 +111,6 @@ export default function ProjectCard({
           &#8599;
         </span>
       </div>
-    </a>
+    </article>
   )
 }
