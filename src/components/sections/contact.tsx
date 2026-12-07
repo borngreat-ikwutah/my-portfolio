@@ -114,7 +114,7 @@ export default function Contact() {
                 Based in
               </p>
               <p className="mt-4 text-sm leading-relaxed">
-                Nigeria
+                Uyo, Nigeria
                 <br />
                 <span className="text-ink/60">WAT, GMT+1</span>
               </p>
@@ -139,7 +139,7 @@ export default function Contact() {
                   </span>
                 </a>
                 <span className="text-ink/50 mt-2 block text-[12px]">
-                  PDF, updated 2026
+                  PDF, two pages
                 </span>
               </p>
             </div>

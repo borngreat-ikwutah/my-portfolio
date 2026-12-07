@@ -11,13 +11,16 @@ export default function Research({
   heading = 'What I am',
   accent = 'digging into',
   description = 'Systems work that starts below the interface: binary translation, GPU code, and how agents should move money. Notes and repos only — no papers yet.',
+  headingLevel = 'h2',
 }: {
   eyebrow?: string
   heading?: string
   accent?: string
   description?: string
+  headingLevel?: 'h1' | 'h2'
 }) {
   const root = useRef<HTMLElement>(null)
+  const Heading = headingLevel
 
   useGSAP(
     () => {
@@ -63,7 +66,7 @@ export default function Research({
               {eyebrow}
             </p>
 
-            <h2 className="font-display mt-5 text-[clamp(2.6rem,6.8vw,5.8rem)] leading-[0.84] font-extrabold tracking-[-0.045em] uppercase">
+            <Heading className="font-display mt-5 text-[clamp(2.6rem,6.8vw,5.8rem)] leading-[0.84] font-extrabold tracking-[-0.045em] uppercase">
               <span className="research-heading-line block overflow-hidden">
                 <span className="block">{heading}</span>
               </span>
@@ -72,7 +75,7 @@ export default function Research({
                   {accent}
                 </span>
               </span>
-            </h2>
+            </Heading>
           </div>
 
           <div className="md:max-w-xs md:pb-3">

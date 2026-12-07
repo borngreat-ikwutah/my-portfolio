@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
-import { Sun } from 'lucide-react'
+// import { Sun } from 'lucide-react'
 import Links from '@/components/links'
 
 gsap.registerPlugin(useGSAP)
@@ -101,18 +101,8 @@ export default function Hero({ portraitSrc }: { portraitSrc: string }) {
         </div>
 
         <div className="hero-fade mt-10 flex flex-col gap-6 sm:mt-12 sm:flex-row sm:items-start sm:justify-between md:mt-14">
-          <div className="flex w-fit rounded-full bg-white px-4 py-2 shadow-[0_2px_12px_rgba(20,18,15,0.1)]">
-            <span className="flex items-center gap-2 text-[11px] leading-none font-medium whitespace-nowrap sm:text-[12px]">
-              <Sun
-                className="text-accent size-3.5 shrink-0"
-                strokeWidth={2.5}
-              />
-              Available for new opportunities
-            </span>
-          </div>
-
           <p className="text-ink/70 max-w-[240px] text-[12px] leading-[1.6] sm:text-right">
-            Specialized in frontend engineering, design systems, research
+            Specialized in software engineering, design systems, research
             tooling, and cross platform products.
           </p>
         </div>
