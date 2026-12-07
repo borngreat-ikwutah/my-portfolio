@@ -2,8 +2,17 @@ import { createFileRoute } from '@tanstack/react-router'
 import Container from '@/components/container'
 import Experience from '@/components/sections/experience'
 import Skills from '@/components/sections/skills'
+import { pageHead } from '@/lib/seo'
 
 export const Route = createFileRoute('/about')({
+  head: () =>
+    pageHead({
+      title: 'About — Borngreat Ikwutah',
+      description:
+        'About Borngreat Ikwutah: four years across frontend and full-stack work, lead frontend at Chainspace HQ, and developer community leadership at GDG on Campus and Interswitch Developers Community.',
+      path: '/about',
+      type: 'profile',
+    }),
   component: About,
 })
 

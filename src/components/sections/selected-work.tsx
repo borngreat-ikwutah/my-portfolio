@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Link } from '@tanstack/react-router'
 import PROJECTS from '@/data/projects'
 import ProjectCard from '@/components/project-card'
 import { cn } from '@/lib/utils'
@@ -13,13 +14,21 @@ export default function SelectedWork({
   heading = 'Recent',
   accent = 'projects',
   description = 'Healthcare platforms, web3 hubs, and fintech interfaces. Each one designed and built end to end, then shipped to real users.',
+  limit,
+  headingLevel = 'h2',
 }: {
   eyebrow?: string
   heading?: string
   accent?: string
   description?: string
+  limit?: number
+  headingLevel?: 'h1' | 'h2'
 }) {
   const root = useRef<HTMLElement>(null)
+  const Heading = headingLevel
+  const visible =
+    typeof limit === 'number' ? PROJECTS.slice(0, limit) : PROJECTS
+  const truncated = visible.length < PROJECTS.length
 
   useGSAP(
     () => {
@@ -65,7 +74,7 @@ export default function SelectedWork({
               {eyebrow}
             </p>
 
-            <h2 className="font-display mt-5 text-[clamp(2.6rem,6.8vw,5.8rem)] leading-[0.84] font-extrabold tracking-[-0.045em] uppercase">
+            <Heading className="font-display mt-5 text-[clamp(2.6rem,6.8vw,5.8rem)] leading-[0.84] font-extrabold tracking-[-0.045em] uppercase">
               <span className="work-heading-line block overflow-hidden">
                 <span className="block">{heading}</span>
               </span>
@@ -74,7 +83,7 @@ export default function SelectedWork({
                   {accent}
                 </span>
               </span>
-            </h2>
+            </Heading>
           </div>
 
           <div className="md:max-w-xs md:pb-3">
@@ -88,7 +97,7 @@ export default function SelectedWork({
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-x-7 gap-y-16 md:grid-cols-2">
-          {PROJECTS.map((project, index) => (
+          {visible.map((project, index) => (
             <div
               className={cn('work-card', index === 0 && 'md:col-span-2')}
               key={project.name}
@@ -97,6 +106,23 @@ export default function SelectedWork({
             </div>
           ))}
         </div>
+
+        {truncated && (
+          <div className="border-ink/15 mt-16 flex justify-end border-t pt-6">
+            <Link
+              to="/work"
+              className="group inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] uppercase"
+            >
+              All {PROJECTS.length} projects
+              <span
+                aria-hidden
+                className="text-ink/40 group-hover:text-accent transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              >
+                &#8599;
+              </span>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   )

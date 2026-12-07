@@ -99,7 +99,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-3 md:mt-20">
+          <div className="mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
             <div className="contact-fade">
               <p className="text-ink/45 font-mono text-[10px] tracking-[0.22em] uppercase">
                 Elsewhere
@@ -114,9 +114,33 @@ export default function Contact() {
                 Based in
               </p>
               <p className="mt-4 text-sm leading-relaxed">
-                Nigeria
+                Uyo, Nigeria
                 <br />
                 <span className="text-ink/60">WAT, GMT+1</span>
+              </p>
+            </div>
+
+            <div className="contact-fade">
+              <p className="text-ink/45 font-mono text-[10px] tracking-[0.22em] uppercase">
+                Documents
+              </p>
+              <p className="mt-4 text-sm leading-relaxed">
+                <a
+                  href="/borngreat-ikwutah-cv.pdf"
+                  download="Borngreat-Ikwutah-CV.pdf"
+                  className="group border-ink/25 hover:border-ink inline-flex items-center gap-2 border-b pb-1 transition-colors duration-300"
+                >
+                  CV, one page
+                  <span
+                    aria-hidden
+                    className="group-hover:text-accent transition-all duration-300 group-hover:translate-y-0.5"
+                  >
+                    ↓
+                  </span>
+                </a>
+                <span className="text-ink/50 mt-2 block text-[12px]">
+                  PDF, two pages
+                </span>
               </p>
             </div>
 

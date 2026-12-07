@@ -1,8 +1,8 @@
 # Borngreat Ikwutah Portfolio
 
-Personal portfolio for Borngreat Ikwutah, a frontend software engineer and
-mobile developer based in Nigeria. The site includes a home introduction, an
-about page, project work, and contact details.
+Personal portfolio for Borngreat Ikwutah, a software engineer based in Nigeria.
+The site includes a home introduction, selected project work, research threads,
+open-source repositories, an about page, and a downloadable CV.
 
 ## Stack
 
@@ -34,7 +34,8 @@ pnpm start
 
 - Routes live in `src/routes/`.
 - Shared components live in `src/components/`.
-- Project, skill, and experience content lives in `src/data/`.
+- Project, research, open-source, skill, and experience content lives in `src/data/`.
+- The CV and other documents are served from `public/`.
 - Static images and metadata assets live in `public/`.
 - Design tokens and global styles live in `src/styles/globals.css`.
 

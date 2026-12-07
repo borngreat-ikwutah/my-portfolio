@@ -12,11 +12,8 @@ import instrumentSerifItalicCss from '@fontsource/instrument-serif/latin-400-ita
 import instrumentSerifCss from '@fontsource/instrument-serif/latin-400.css?url'
 import Nav from '@/components/nav'
 import { ThemeProvider } from '@/components/theme-provider'
+import { DEFAULT_DESCRIPTION, PERSON_SCHEMA, SITE_NAME } from '@/lib/seo'
 import globalCss from '@/styles/globals.css?url'
-
-const SITE_URL = 'https://borngreat-ikwutah.vercel.app'
-const DESCRIPTION =
-  'Frontend Software Engineer and Mobile Developer based in Nigeria. Passionate about creating beautiful and functional web and mobile applications using React, TanStack Start, and React Native.'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -26,46 +23,19 @@ export const Route = createRootRoute({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
-      { title: 'Borngreat Ikwutah' },
-      { name: 'description', content: DESCRIPTION },
-      {
-        name: 'keywords',
-        content:
-          'Frontend Developer, Software Engineer, React, TanStack Start, TypeScript, React Native, Mobile Developer, Cross-platform Development, Nigeria',
-      },
-      { name: 'author', content: 'Borngreat Ikwutah' },
-      { name: 'creator', content: 'Borngreat Ikwutah' },
-      { name: 'publisher', content: 'Borngreat Ikwutah' },
+      { title: SITE_NAME },
+      { name: 'description', content: DEFAULT_DESCRIPTION },
+      { name: 'author', content: SITE_NAME },
+      { name: 'creator', content: SITE_NAME },
+      { name: 'publisher', content: SITE_NAME },
+      { name: 'theme-color', content: '#faf6ee' },
+      { name: 'color-scheme', content: 'light' },
       { name: 'robots', content: 'index, follow' },
       {
         name: 'googlebot',
         content:
           'index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1',
       },
-      {
-        property: 'og:title',
-        content: 'Borngreat Ikwutah - Frontend & Mobile Developer',
-      },
-      { property: 'og:description', content: DESCRIPTION },
-      { property: 'og:url', content: SITE_URL },
-      { property: 'og:site_name', content: 'Borngreat Ikwutah Portfolio' },
-      { property: 'og:locale', content: 'en_US' },
-      { property: 'og:type', content: 'website' },
-      { property: 'og:image', content: `${SITE_URL}/og-image.jpg` },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
-      {
-        property: 'og:image:alt',
-        content: 'Borngreat Ikwutah - Frontend & Mobile Developer',
-      },
-      { name: 'twitter:card', content: 'summary_large_image' },
-      {
-        name: 'twitter:title',
-        content: 'Borngreat Ikwutah - Frontend & Mobile Developer',
-      },
-      { name: 'twitter:description', content: DESCRIPTION },
-      { name: 'twitter:image', content: `${SITE_URL}/og-image.jpg` },
-      { name: 'twitter:creator', content: '@borngreatik23' },
     ],
     links: [
       { rel: 'stylesheet', href: geistCss },
@@ -73,8 +43,7 @@ export const Route = createRootRoute({
       { rel: 'stylesheet', href: instrumentSerifCss },
       { rel: 'stylesheet', href: instrumentSerifItalicCss },
       { rel: 'stylesheet', href: globalCss },
-      { rel: 'canonical', href: SITE_URL },
-      { rel: 'icon', href: '/favicon.ico' },
+      { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
       {
         rel: 'icon',
         href: '/favicon-16x16.png',
@@ -87,9 +56,25 @@ export const Route = createRootRoute({
         sizes: '32x32',
         type: 'image/png',
       },
+      {
+        rel: 'icon',
+        href: '/favicon-48x48.png',
+        sizes: '48x48',
+        type: 'image/png',
+      },
       { rel: 'shortcut icon', href: '/favicon-16x16.png' },
-      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      {
+        rel: 'apple-touch-icon',
+        href: '/apple-touch-icon.png',
+        sizes: '180x180',
+      },
       { rel: 'manifest', href: '/site.webmanifest' },
+    ],
+    scripts: [
+      {
+        type: 'application/ld+json',
+        children: JSON.stringify(PERSON_SCHEMA),
+      },
     ],
   }),
   component: Outlet,
