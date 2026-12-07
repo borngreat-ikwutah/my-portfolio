@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://borngreat-ikwutah.vercel.app'
+export const SITE_URL = 'https://borngreat.vercel.app'
 export const SITE_NAME = 'Borngreat Ikwutah'
 export const DEFAULT_OG_IMAGE = '/og-image.jpg'
 
